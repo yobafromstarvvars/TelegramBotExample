@@ -1,0 +1,67 @@
+{
+  "app": {
+    "name": "SupportBot"
+  },
+  "bot": {
+    "superusers": [
+
+    ],
+    "token": "",
+    "client": {
+      "api_id": "",
+      "api_hash": "",
+      "device_model": "iPhone 13 Pro Max",
+      "system_version": "14.8.1",
+      "app_version": "8.4",
+      "lang_code": "en",
+      "system_lang_code": "en-US"
+    }
+  },
+  "api": {
+    "context_path": "",
+    "auth": {
+      "secret_key": "",
+      "token_expire": 123
+    }
+  },
+  "db": {
+    "main": {
+      "type": "mysql",
+      "connector": "aiomysql",
+      "host": "127.0.0.1",
+      "port": 3306,
+      "username": "",
+      "password": "",
+      "name": "",
+      "ssh_tunnel": "main",
+      "echo": false
+    },
+    "post_service": {
+      "type": "mysql",
+      "connector": "aiomysql",
+      "host": "",
+      "port": 3306,
+      "username": "",
+      "password": "",
+      "name": "",
+      "ssh_tunnel": "main",
+      "echo": false
+    }
+  },
+  "ssh": {
+    "main": {
+      "host": "",
+      "port": 22,
+      "username": "",
+      "password": "",
+      "allow_agent": false,
+      "known_hosts": null,
+      "local_port": 0
+    }
+  },
+  "redis": {
+    "url": "localhost",
+    "port": 6379,
+    "db": 2
+  }
+}

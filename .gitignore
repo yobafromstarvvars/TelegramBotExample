@@ -1,0 +1,19 @@
+## Arbitrary developing files
+/junk/
+
+## IDE
+/.idea
+
+## Python related
+/venv
+__pycache__
+
+## Config
+/config/
+/sessions/*
+!/sessions/.gitkeep
+*.session
+
+## Commit the log directory but not the logs
+/logs/*
+!/logs/.gitkeep

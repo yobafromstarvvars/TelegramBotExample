@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "disable_existing_loggers": false,
+  "formatters": {
+    "simple": {
+      "format": "%(asctime)s - %(name)s - %(message)s",
+      "datefmt": "%H:%M:%S"
+    },
+    "colored": {
+      "format": "%(asctime)s - %(name)s - %(log_color)s%(levelname)s - %(blue)s%(message)s",
+      "datefmt": "%H:%M:%S"
+    },
+    "detailed": {
+      "format": "%(asctime)s (%(pathname)s, %(lineno)s, %(funcName)s):  %(message)s",
+      "datefmt": "%Y-%m-%dT%H:%M:%S%z"
+    },
+    "json": {
+      "()": "supportbot.infrastructure.logger.formatters.JSONFormatter",
+      "fmt_keys": {
+        "asctime": "asctime",
+        "name": "name",
+        "pathname": "pathname",
+        "funcName": "funcName",
+        "lineno": "lineno",
+        "message": "message",
+        "exc_info": "exc_info"
+      }
+    }
+  },
+  "handlers": {
+    "stdout": {
+      "class": "logging.StreamHandler",
+      "formatter": "detailed",
+      "stream": "ext://sys.stdout"
+    },
+    "file": {
+      "class": "logging.handlers.RotatingFileHandler",
+      "formatter": "json",
+      "level": "DEBUG",
+      "filename": "logs/app.log.jsonl",
+      "maxBytes": 10000000,
+      "backupCount": 5
+    },
+    "queue_handler": {
+      "class": "logging.handlers.QueueHandler",
+      "listener": "supportbot.infrastructure.logger.handlers.QueueListener",
+      "respect_handler_level": true,
+      "handlers": [
+        "stdout", "file"
+      ]
+    }
+  },
+  "loggers": {
+    "root": {"level": "DEBUG", "handlers":  ["queue_handler"]}
+  }
+}
